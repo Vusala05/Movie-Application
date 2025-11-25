@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">MovieApplication</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="create_account">Create account</string>
+    <string name="text">One step away from joining the ultimate cinema experience</string>
+    <string name="fullName">Full Name</string>
+    <string name="enter_fullName">Enter full name…</string>
+    <string name="email">Email</string>
+    <string name="enter_email">Enter email…</string>
+    <string name="password">Password</string>
+    <string name="enter_password">Enter password…</string>
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="saved">Saved</string>
+    <string name="downloads">Downloads</string>
+    <string name="me">Me</string>
+    <string name="catagories">Catagories</string>
+    <string name="most_popular">Most Popular</string>
+    <string name="latest_movies">Latest Movies</string>
+    <string name="upcoming_movies">Upcoming Movies</string>
+    <string name="see_all">See all</string>
+    <string name="movie_name">Movie Name</string>
+    <string name="no_internet">No Internet</string>
+    <string name="retry">retry</string>
+    <string name="disney_s_alladdin">Disney\'s Alladdin</string>
+    <string name="search_the_news">Search the news...</string>
+    <string name="saved_movies">Saved Movies</string>
+
+</resources>

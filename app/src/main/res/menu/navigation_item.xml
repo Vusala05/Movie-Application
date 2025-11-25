@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment"
+        android:title="@string/home"
+        android:icon="@drawable/home"/>
+    <item android:id="@+id/searchFragment"
+        android:title="@string/search"
+        android:icon="@drawable/search"/>
+    <item android:id="@+id/savedFragment"
+        android:title="@string/saved"
+        android:icon="@drawable/saved"/>
+    <item android:id="@+id/downloadFragment"
+        android:title="@string/downloads"
+        android:icon="@drawable/download"/>
+    <item android:id="@+id/profileFragment"
+        android:title="@string/me"
+        android:icon="@drawable/profile"/>
+
+
+
+</menu>
