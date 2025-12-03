@@ -28,6 +28,11 @@
         <argument
             android:name="movie"
             app:argType="com.example.movieapplication.model.Movie" />
+        <action
+            android:id="@+id/action_detailFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/detailFragment"
+            app:popUpToInclusive="true" />
     </fragment>
     <fragment
         android:id="@+id/downloadFragment"
@@ -53,5 +58,11 @@
         android:id="@+id/savedFragment"
         android:name="com.example.movieapplication.ui.fragment.SavedFragment"
         android:label="fragment_saved"
-        tools:layout="@layout/fragment_saved" />
+        tools:layout="@layout/fragment_saved" >
+        <action
+            android:id="@+id/action_savedFragment_to_detailFragment"
+            app:destination="@id/detailFragment"
+            app:popUpTo="@id/savedFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
 </navigation>

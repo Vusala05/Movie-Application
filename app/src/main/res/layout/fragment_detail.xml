@@ -12,115 +12,159 @@
         android:background="@color/dark_blue"
         tools:context=".ui.fragment.DetailFragment">
 
+        <!-- Backdrop -->
         <ImageView
             android:id="@+id/backdropImageView"
             android:layout_width="0dp"
-            android:layout_height="200dp"
+            android:layout_height="250dp"
+            android:alpha="0.6"
             android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_background"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <!-- Poster -->
         <ImageView
             android:id="@+id/posterImageView"
-            android:layout_width="120dp"
+            android:layout_width="150dp"
             android:layout_height="180dp"
             android:scaleType="centerCrop"
             app:layout_constraintTop_toBottomOf="@id/backdropImageView"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginTop="-90dp"
-            android:layout_marginStart="16dp" />
+            android:layout_marginStart="16dp"
+            android:src="@mipmap/ic_launcher" />
 
+
+        <!-- Title -->
         <TextView
             android:id="@+id/titleTextView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textColor="@color/white"
             android:textSize="20sp"
+            android:text="Title Text"
             android:textStyle="bold"
             app:layout_constraintTop_toTopOf="@id/posterImageView"
             app:layout_constraintStart_toEndOf="@id/posterImageView"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginStart="16dp" />
 
+        <!-- Rating -->
         <TextView
             android:id="@+id/ratingTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/white"
-            android:textSize="16sp"
+            android:textSize="18sp"
+            android:text="Rating"
+            android:textStyle="italic|bold"
             app:layout_constraintTop_toBottomOf="@id/titleTextView"
             app:layout_constraintStart_toEndOf="@id/posterImageView"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp" />
 
+        <!-- Release Date -->
         <TextView
             android:id="@+id/releaseDateTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/white"
-            android:textSize="14sp"
+            android:textSize="16sp"
+            android:textStyle="italic|bold"
             app:layout_constraintTop_toBottomOf="@id/ratingTextView"
             app:layout_constraintStart_toEndOf="@id/posterImageView"
             android:layout_marginStart="16dp"
             android:layout_marginTop="4dp" />
 
+        <!-- About -->
+        <TextView
+            android:id="@+id/about"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="About"
+            android:textColor="@color/dark_red"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/posterImageView"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"/>
+
+        <!-- Overview -->
         <TextView
             android:id="@+id/overviewTextView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textColor="@color/white"
             android:textSize="16sp"
-            app:layout_constraintTop_toBottomOf="@id/posterImageView"
+            android:textStyle="italic"
+            app:layout_constraintTop_toBottomOf="@id/about"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginStart="16dp"/>
 
-        <!-- Buttonlar üçün horizontal layout -->
-        <LinearLayout
-            android:id="@+id/buttonLayout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/overviewTextView"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="16dp"
-            android:layout_marginStart="16dp"
-            android:gravity="center_vertical">
+        <!-- Play Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/playButton"
+            android:layout_width="200dp"
+            android:layout_height="70dp"
+            android:background="@drawable/button_background"
+            android:text="Play"
+            android:textSize="22sp"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:drawablePadding="-40dp"
+            android:drawableStart="@drawable/play"
+            android:padding="20dp"
+            android:drawableTint="@color/white"
+            app:layout_constraintTop_toBottomOf="@id/backdropImageView"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"/>
 
-            <Button
-                android:id="@+id/playButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Play"
-                android:textColor="@color/white"/>
 
-            <Button
-                android:id="@+id/downloadButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Download"
-                android:layout_marginStart="16dp"
-                android:textColor="@color/white"/>
-        </LinearLayout>
-
+        <!-- Videos RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/videosRecyclerView"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="16dp"
-            app:layout_constraintTop_toBottomOf="@id/buttonLayout"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginTop="20dp"
+            app:layout_constraintTop_toBottomOf="@id/overviewTextView"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
-        <Button
+
+
+        <ImageView
             android:id="@+id/save"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="save"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:src="@drawable/unsaved"
+            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_margin="20dp"/>
+        <ImageView
+            android:id="@+id/unsave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/saved"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_margin="20dp"/>
+        <ImageView
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/back_button"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_margin="20dp"/>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>

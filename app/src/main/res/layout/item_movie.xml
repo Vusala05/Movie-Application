@@ -4,6 +4,7 @@
         android:layout_width="140dp"
         android:layout_height="220dp"
         android:layout_margin="8dp"
+         android:backgroundTint="#0B345F"
         android:radius="16dp">
      <LinearLayout
             android:orientation="vertical"
@@ -23,7 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
-                android:textColor="@color/dark_red"
+                android:textColor="@color/white"
                 android:text="@string/movie_name"
                 android:textStyle="bold"
                 android:paddingStart="20dp"

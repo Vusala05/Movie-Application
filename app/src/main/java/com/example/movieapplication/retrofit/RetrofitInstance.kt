@@ -10,11 +10,9 @@ import retrofit2.converter.gson.GsonConverterFactory
 object RetrofitInstance {
 
     val retrofit: Retrofit by lazy {
-        // Logging üçün interceptor
         val logging = HttpLoggingInterceptor()
         logging.setLevel(HttpLoggingInterceptor.Level.BODY)
 
-        // Header əlavə etmək üçün interceptor
         val client = OkHttpClient.Builder()
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
@@ -29,7 +27,6 @@ object RetrofitInstance {
             .addInterceptor(logging)
             .build()
 
-        // Retrofit instance
         Retrofit.Builder()
             .baseUrl(Constants.BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())

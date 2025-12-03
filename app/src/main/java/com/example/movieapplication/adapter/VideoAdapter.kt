@@ -16,13 +16,7 @@ class VideoAdapter(
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VideoViewHolder {
-        return VideoViewHolder(
-            VideoItemBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
-            )
-        )
+        return VideoViewHolder(VideoItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
     }
 
     override fun getItemCount() = videos.size
@@ -34,7 +28,6 @@ class VideoAdapter(
             videoName.text = video.name
             videoType.text = video.type
 
-            // YouTube thumbnail
             val thumbnailUrl = "https://img.youtube.com/vi/${video.key}/0.jpg"
             Glide.with(root.context)
                 .load(thumbnailUrl)

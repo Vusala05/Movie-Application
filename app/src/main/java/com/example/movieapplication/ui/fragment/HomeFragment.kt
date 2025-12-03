@@ -1,5 +1,6 @@
 package com.example.movieapplication.ui.fragment
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.AbsListView
@@ -17,9 +18,13 @@ import com.example.movieapplication.adapter.GenreAdapter
 import com.example.movieapplication.adapter.MovieAdapter
 import com.example.movieapplication.databinding.FragmentHomeBinding
 import com.example.movieapplication.model.MovieResponse
+import com.example.movieapplication.ui.activity.MainActivity
 import com.example.movieapplication.util.Constants
 import com.example.movieapplication.viewModel.MovieViewModel
 import com.example.movieapplication.viewModel.MovieViewModelFactory
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -32,6 +37,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private lateinit var retryButton: Button
     private lateinit var errorText: TextView
     private lateinit var movieError: ConstraintLayout
+    private lateinit var auth: FirebaseAuth
     private val viewModel: MovieViewModel by activityViewModels {
         MovieViewModelFactory(requireActivity().application)
     }
@@ -42,6 +48,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private var isLastPage = false
     private var isScrolling = false
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        auth = Firebase.auth
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding = FragmentHomeBinding.bind(view)
@@ -50,6 +61,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         errorText = movieError.findViewById(R.id.noInternet)
         setUpAdapters()
         observeAll()
+        binding.logOut.setOnClickListener {
+            auth.signOut()
+            val intent = Intent(requireActivity(), MainActivity::class.java)
+            requireActivity().finish()
+            startActivity(intent)
+        }
     }
 
     private fun setUpAdapters() {
@@ -101,7 +118,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         // Movies by selected genre
         movieByCategoryAdapter = MovieAdapter { movie->
-            val action = HomeFragmentDirections.actionHomeFragmentToDetailFragment(movie = movie)
+            val action = HomeFragmentDirections.actionHomeFragmentToDetailFragment(movie,movie.id)
             findNavController().navigate(action)
         }
         binding.moviesByCategoryRecyclerView.apply {
@@ -137,7 +154,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 is AuthState.Loading -> showProgressBar()
                 is AuthState.Success -> {
                     hideProgressBar()
-                    state.data?.let { genreAdapter.differ.submitList(it.genres) }
+                    state.data?.let {
+                        genreAdapter.differ.submitList(it.genres)
+                        binding.categoryRecycler.post {
+                            val first = it.genres.first()
+                            selectedGenreId = first.id
+                            viewModel.getMoviesByGenre(first.id)
+                        }
+                    }
+
                 }
                 is AuthState.Error -> {
                     hideProgressBar()
@@ -149,9 +174,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         // Movies by selected genre
         viewModel.moviesByGenre.observe(viewLifecycleOwner) { state ->
             when (state) {
-                is AuthState.Loading -> showProgressBar()
+                is AuthState.Loading -> { }
+
                 is AuthState.Success -> {
-                    hideProgressBar()
                     state.data?.let {
                         movieByCategoryAdapter.differ.submitList(it.results) }
                 }
@@ -171,7 +196,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             }
             is AuthState.Success -> {
                 hideProgressBar()
-                hideProgressBar()
+                hideErrorMessage()
                 state.data?.let {
                     adapter.differ.submitList(it.results)
                 }
@@ -213,12 +238,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun showProgressBar() {
         binding.progressBarInHome.visibility = View.VISIBLE
+        binding.mainContent.visibility = View.GONE
         isLoading = true
     }
 
     private fun hideProgressBar() {
-        binding.progressBarInHome.visibility = View.INVISIBLE
-        isLoading = false
+        binding.progressBarInHome.visibility = View.GONE
+        binding.mainContent.visibility = View.VISIBLE
+        isLoading = true
     }
 
     private fun showErrorMessage(message: String) {

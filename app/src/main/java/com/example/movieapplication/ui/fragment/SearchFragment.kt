@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.movieapplication.AuthState
 import com.example.movieapplication.R
 import com.example.movieapplication.adapter.MovieAdapter
+import com.example.movieapplication.adapter.MovieDetailsAdapter
 import com.example.movieapplication.databinding.FragmentSearchBinding
 import com.example.movieapplication.util.Constants
 import com.example.movieapplication.viewModel.MovieViewModel
@@ -32,7 +33,7 @@ import kotlin.toString
 
 class SearchFragment : Fragment(R.layout.fragment_search) {
     private lateinit var binding : FragmentSearchBinding
-    private lateinit var movieAdapter: MovieAdapter
+    private lateinit var movieDetailsAdapter: MovieDetailsAdapter
     private lateinit var errorText : TextView
     private lateinit var retryButton : Button
     private lateinit var searchError : ConstraintLayout
@@ -65,9 +66,9 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 is AuthState.Success -> {
                     hideProgressbar()
                     hideErrorMessage()
-                    state.data?.let { movieResponse ->
-                        movieAdapter.differ.submitList(movieResponse.results.toList())
-                        val totalPages = movieResponse.total_pages
+                    state.data?.let { movie ->
+                        movieDetailsAdapter.differ.submitList(movie.results.toList())
+                        val totalPages = movie.total_pages
                         isLastPage = movieViewModel.searchPage >= totalPages
                         if (isLastPage) {
                             binding.searchRecycler.setPadding(0, 0, 0, 0)
@@ -152,15 +153,15 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
         }
     }
     private fun setUpSearchRecycler(){
-        val numberOfColumns = 2
-        val layoutManager = GridLayoutManager(requireActivity(), numberOfColumns)
+
+        val layoutManager = LinearLayoutManager(requireActivity())
 
         binding.searchRecycler.layoutManager = layoutManager
-        movieAdapter = MovieAdapter { movie->
-            val action = SearchFragmentDirections.actionSearchFragmentToDetailFragment(movie.id)
+        movieDetailsAdapter = MovieDetailsAdapter { movie->
+            val action = SearchFragmentDirections.actionSearchFragmentToDetailFragment(movie,movie.id)
             findNavController().navigate(action)
         }
-        binding.searchRecycler.adapter = movieAdapter
+        binding.searchRecycler.adapter = movieDetailsAdapter
         binding.searchRecycler.addOnScrollListener(onScrollListener)
     }
     }

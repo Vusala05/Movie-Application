@@ -16,6 +16,8 @@ import com.example.movieapplication.databinding.FragmentDetailBinding
 import com.example.movieapplication.viewModel.MovieViewModel
 import com.example.movieapplication.viewModel.MovieViewModelFactory
 import com.google.android.material.snackbar.Snackbar
+import androidx.core.view.isVisible
+import androidx.navigation.fragment.findNavController
 
 class DetailFragment : Fragment(R.layout.fragment_detail) {
 
@@ -29,15 +31,37 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding = FragmentDetailBinding.bind(view)
+        binding.backButton.setOnClickListener {
+            val action = DetailFragmentDirections.actionDetailFragmentToHomeFragment()
+            findNavController().navigate(action)
+        }
         movieId = args.id
         val movie = args.movie
 
         movieViewModel.getMovieDetails(movieId)
         observeMovieDetails()
+        binding.save.visibility = View.VISIBLE
+        binding.unsave.visibility = View.GONE
+
+        var isSaved = false
+
+        binding.save.visibility = if (isSaved) View.GONE else View.VISIBLE
+        binding.unsave.visibility = if (isSaved) View.VISIBLE else View.GONE
 
         binding.save.setOnClickListener {
             movieViewModel.addToSaved(movie)
-            Snackbar.make(view,"Added to favorites", Snackbar.LENGTH_LONG).show()
+            isSaved = true
+            binding.save.visibility = View.GONE
+            binding.unsave.visibility = View.VISIBLE
+            Snackbar.make(view, "${movie.title} was saved", Snackbar.LENGTH_LONG).show()
+        }
+
+        binding.unsave.setOnClickListener {
+            movieViewModel.deleteMovie(movie)
+            isSaved = false
+            binding.save.visibility = View.VISIBLE
+            binding.unsave.visibility = View.GONE
+            Snackbar.make(view, "${movie.title} was unsaved", Snackbar.LENGTH_LONG).show()
         }
 
     }
@@ -46,18 +70,17 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
         movieViewModel.movieDetails.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is AuthState.Loading -> {
-                    // show progress bar if istəyirsən
+
                 }
                 is AuthState.Success -> {
                     val movie = state.data!!
 
-                    // Basic info
+
                     binding.titleTextView.text = movie.title
                     binding.overviewTextView.text = movie.overview
                     binding.ratingTextView.text = "⭐ ${movie.vote_average}"
                     binding.releaseDateTextView.text = "Release: ${movie.release_date}"
 
-                    // Load images
                     Glide.with(requireContext())
                         .load("https://image.tmdb.org/t/p/w500${movie.poster_path}")
                         .into(binding.posterImageView)
@@ -66,13 +89,11 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
                         .load("https://image.tmdb.org/t/p/w780${movie.backdrop_path}")
                         .into(binding.backdropImageView)
 
-                    // Setup videos RecyclerView
                     movie.videos.results.let { videos ->
                         if (videos.isNotEmpty()) {
                             binding.videosRecyclerView.apply {
                                 layoutManager = LinearLayoutManager(requireContext())
                                 adapter = VideoAdapter(videos) { video ->
-                                    // Video kliklənəndə YouTube aç
                                     val url = "https://www.youtube.com/watch?v=${video.key}"
                                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                                     startActivity(intent)
@@ -81,19 +102,17 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
                         }
                     }
                     binding.playButton.setOnClickListener {
-                        val firstVideo = movie.videos.results.firstOrNull()  // ilk trailer
+                        val firstVideo = movie.videos.results.firstOrNull()
                         if (firstVideo != null) {
                             val url = "https://www.youtube.com/watch?v=${firstVideo.key}"
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                             startActivity(intent)
                         } else {
-                            // Toast göstərə bilərsən ki, trailer yoxdur
                         }
                     }
 
                 }
                 is AuthState.Error -> {
-                    // show error if istəyirsən
                 }
             }
         }

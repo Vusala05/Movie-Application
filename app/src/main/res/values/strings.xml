@@ -25,5 +25,6 @@
     <string name="disney_s_alladdin">Disney\'s Alladdin</string>
     <string name="search_the_news">Search the news...</string>
     <string name="saved_movies">Saved Movies</string>
+    <string name="log_out">Log Out</string>
 
 </resources>
